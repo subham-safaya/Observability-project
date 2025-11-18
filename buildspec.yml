@@ -1,0 +1,15 @@
+version: 0.2
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 337693406461.dkr.ecr.ap-south-1.amazonaws.com
+  build:
+    commands:
+      - echo Build started on `date`
+      - docker build -t obs-demo:latest .
+      - docker tag obs-demo:latest 337693406461.dkr.ecr.ap-south-1.amazonaws.com/obs-demo:latest
+  post_build:
+    commands:
+      - echo Build completed on `date`
+      - docker push 337693406461.dkr.ecr.ap-south-1.amazonaws.com/obs-demo:latest
